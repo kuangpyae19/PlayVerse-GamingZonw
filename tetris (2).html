@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tetris Game with Buttons + Sound</title>
+<style>
+    body, html {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        background-color: #f0f0f0;
+        margin: 0;
+    }
+    #tetrisCanvas {
+        border: 2px solid #333;
+        background-color: #000;
+        margin-bottom: 10px;
+    }
+    .controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .button {
+        padding: 10px;
+        background-color: #333;
+        color: white;
+        border: none;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 50px;
+        height: 50px;
+        text-align: center;
+    }
+    .button:active {
+        background-color: #555;
+    }
+</style>
+</head>
+<body>
+<canvas id="tetrisCanvas" width="200" height="400"></canvas>
+<div class="controls">
+    <button class="button" id="leftButton">⬅️</button>
+    <button class="button" id="rotateButton">🔄</button>
+    <button class="button" id="rightButton">➡️</button>
+    <button class="button" id="downButton">⬇️</button>
+</div>
+<script>
+    const canvas = document.getElementById("tetrisCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const ROWS = 20;
+    const COLS = 10;
+    const BLOCK_SIZE = 20;
+
+    const SHAPES = [
+        [[1, 1, 1, 1]], // I
+        [[1, 1, 0], [0, 1, 1]], // Z
+        [[0, 1, 1], [1, 1, 0]], // S
+        [[1, 1, 1], [0, 1, 0]], // T
+        [[1, 1, 1], [1, 0, 0]], // L
+        [[1, 1, 1], [0, 0, 1]], // J
+        [[1, 1], [1, 1]] // O
+    ];
+
+    // 🎵 Load sounds
+    const sounds = {
+        move: new Audio("move.wav"),
+        rotate: new Audio("rotate.wav"),
+        drop: new Audio("drop.wav"),
+        clear: new Audio("clear.wav"),
+        gameover: new Audio("gameover.wav")
+    };
+
+    // Make sure sounds can overlap
+    for (let key in sounds) {
+        sounds[key].volume = 0.5;
+    }
+
+    let board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+    let currentPiece;
+    let pieceX = 3, pieceY = 0;
+    let isGameOver = false;
+
+    function resetPiece() {
+        const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+        currentPiece = shape;
+        pieceX = 3;
+        pieceY = 0;
+    }
+
+    function drawBoard() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        board.forEach((row, y) => {
+            row.forEach((value, x) => {
+                if (value) {
+                    ctx.fillStyle = "cyan";
+                    ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+                    ctx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+                }
+            });
+        });
+    }
+
+    function drawPiece() {
+        ctx.fillStyle = "orange";
+        currentPiece.forEach((row, y) => {
+            row.forEach((value, x) => {
+                if (value) {
+                    ctx.fillRect((pieceX + x) * BLOCK_SIZE, (pieceY + y) * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+                    ctx.strokeRect((pieceX + x) * BLOCK_SIZE, (pieceY + y) * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+                }
+            });
+        });
+    }
+
+    function movePiece(dx, dy) {
+        pieceX += dx;
+        pieceY += dy;
+        if (collision()) {
+            pieceX -= dx;
+            pieceY -= dy;
+            return false;
+        }
+        if (dx !== 0) sounds.move.play(); // play move sound only on horizontal movement
+        return true;
+    }
+
+    function rotatePiece() {
+        const rotatedPiece = currentPiece[0].map((_, index) => currentPiece.map(row => row[index]).reverse());
+        const originalPiece = currentPiece;
+        currentPiece = rotatedPiece;
+        if (collision()) {
+            currentPiece = originalPiece;
+        } else {
+            sounds.rotate.play();
+        }
+    }
+
+    function collision() {
+        return currentPiece.some((row, y) => {
+            return row.some((value, x) => {
+                const newX = pieceX + x;
+                const newY = pieceY + y;
+                return value && (
+                    newX < 0 ||
+                    newX >= COLS ||
+                    newY >= ROWS ||
+                    (board[newY] && board[newY][newX])
+                );
+            });
+        });
+    }
+
+    function mergePiece() {
+        currentPiece.forEach((row, y) => {
+            row.forEach((value, x) => {
+                if (value) {
+                    board[pieceY + y][pieceX + x] = value;
+                }
+            });
+        });
+        sounds.drop.play();
+    }
+
+    function clearLines() {
+        let cleared = false;
+        for (let y = ROWS - 1; y >= 0; y--) {
+            if (board[y].every(value => value)) {
+                board.splice(y, 1);
+                board.unshift(Array(COLS).fill(0));
+                cleared = true;
+            }
+        }
+        if (cleared) sounds.clear.play();
+    }
+
+    function update() {
+        if (isGameOver) return;
+
+        if (!movePiece(0, 1)) {
+            mergePiece();
+            clearLines();
+            resetPiece();
+            if (collision()) {
+                isGameOver = true;
+                sounds.gameover.play();
+                alert("Game Over");
+            }
+        }
+        drawBoard();
+        drawPiece();
+    }
+
+    function gameLoop() {
+        update();
+        if (!isGameOver) {
+            setTimeout(gameLoop, 500);
+        }
+    }
+
+    // Button controls
+    document.getElementById("leftButton").addEventListener("click", () => movePiece(-1, 0));
+    document.getElementById("rightButton").addEventListener("click", () => movePiece(1, 0));
+    document.getElementById("downButton").addEventListener("click", () => movePiece(0, 1));
+    document.getElementById("rotateButton").addEventListener("click", rotatePiece);
+
+    resetPiece();
+    gameLoop();
+</script>
+</body>
+</html>

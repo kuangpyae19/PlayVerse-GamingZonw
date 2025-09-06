@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe + Sounds</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+    }
+    h1 {
+        margin-bottom: 20px;
+    }
+    .board {
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        grid-template-rows: repeat(3, 100px);
+        gap: 5px;
+    }
+    .cell {
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 36px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .cell.taken {
+        cursor: not-allowed;
+    }
+    .status {
+        margin-top: 15px;
+        font-size: 20px;
+        font-weight: bold;
+    }
+    button {
+        margin-top: 15px;
+        padding: 8px 16px;
+        font-size: 16px;
+        border: none;
+        background: #333;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #555;
+    }
+</style>
+</head>
+<body>
+
+<h1>Tic Tac Toe</h1>
+<div class="board" id="board"></div>
+<div class="status" id="status">Player X's turn</div>
+<button id="resetBtn">Restart</button>
+
+<script>
+    const boardElement = document.getElementById('board');
+    const statusElement = document.getElementById('status');
+    const resetButton = document.getElementById('resetBtn');
+
+    let board = Array(9).fill('');
+    let currentPlayer = 'X';
+    let gameOver = false;
+
+    // 🎵 Load sounds
+    const sounds = {
+        move: new Audio("move.wav"),      // player move
+        win: new Audio("win.wav"),        // win celebration
+        draw: new Audio("draw.wav"),      // tie
+        reset: new Audio("reset.wav")     // restart
+    };
+    for (let key in sounds) {
+        sounds[key].volume = 0.6; // adjust volume
+    }
+
+    const winPatterns = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+        [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
+        [0, 4, 8], [2, 4, 6]             // diagonals
+    ];
+
+    function createBoard() {
+        boardElement.innerHTML = '';
+        board.forEach((cell, index) => {
+            const cellElement = document.createElement('div');
+            cellElement.classList.add('cell');
+            cellElement.textContent = cell;
+            cellElement.addEventListener('click', () => handleClick(index));
+            boardElement.appendChild(cellElement);
+        });
+    }
+
+    function handleClick(index) {
+        if (board[index] || gameOver) return;
+
+        board[index] = currentPlayer;
+        sounds.move.play(); // 🔊 play move sound
+        createBoard();
+        checkWinner();
+
+        if (!gameOver) {
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            statusElement.textContent = `Player ${currentPlayer}'s turn`;
+        }
+    }
+
+    function checkWinner() {
+        for (let pattern of winPatterns) {
+            const [a, b, c] = pattern;
+            if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                gameOver = true;
+                statusElement.textContent = `Player ${board[a]} wins!`;
+                highlightWinner(pattern);
+                sounds.win.play(); // 🔊 play win sound
+                return;
+            }
+        }
+        if (!board.includes('')) {
+            gameOver = true;
+            statusElement.textContent = "It's a tie!";
+            sounds.draw.play(); // 🔊 play draw sound
+        }
+    }
+
+    function highlightWinner(pattern) {
+        const cells = document.querySelectorAll('.cell');
+        pattern.forEach(i => {
+            cells[i].style.background = '#90EE90'; // light green
+        });
+    }
+
+    resetButton.addEventListener('click', () => {
+        board = Array(9).fill('');
+        currentPlayer = 'X';
+        gameOver = false;
+        statusElement.textContent = `Player ${currentPlayer}'s turn`;
+        createBoard();
+        sounds.reset.play(); // 🔊 play reset sound
+    });
+
+    createBoard();
+</script>
+
+</body>
+</html>

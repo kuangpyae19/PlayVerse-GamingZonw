@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playverse - Game Universe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#1a1a2e]">
+
+ <!-- Cookie Consent Banner -->
+    <div class="cookie-consent-banner" id="cookieBanner">
+        <div class="cookie-consent-text">
+            <p>Cookies Settings</p>
+              <svg class="cookie-icon" width="16" height="16" viewBox="0 0 24 24" fill="#5c5c5c" style="margin-right: 8px; vertical-align: middle;">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+        <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+        <circle cx="8.5" cy="9.5" r="1.5"/>
+        <circle cx="15.5" cy="9.5" r="1.5"/>
+        <path d="M12 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+    </svg>
+            We use cookies to enhance your experience on our website. By clicking "Accept", you consent to our use of cookies.
+        </div>
+        <div class="cookie-consent-buttons">
+            <button class="cookie-consent-btn cookie-decline-btn" id="declineCookies">Decline</button>
+            <button class="cookie-consent-btn cookie-accept-btn" id="acceptCookies">Accept</button>
+        </div>
+    </div>
+
+    <!-- The Modal -->
+<div class="modal" id="myModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Thanks for your Suggestion!</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        We’ve received your suggestion. Thank you for sharing your feedback!😊
+      </div>
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Offcanvas slidebar -->
+ <div class="offcanvas offcanvas-end text-bg-dark" id="demoo">
+  <div class="offcanvas-header">
+    <h1 class="offcanvas-title"><strong>Explore</strong></h1>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div id="slidebarbody" class="offcanvas-body">
+
+    <button type="button" class="btn btn-secondary" data-bs-toggle="collapse" data-bs-target="#space" style="display: block;">
+       tournaments
+    </button>
+
+    <a href="shop.html#ingame-items" >In Game Items</a>
+    <a href="shop.html">Shop</a>
+    <a href="games.html#upcoming-tournaments" >E-sport</a>
+    <a href="signin.html" >Sign In</a>
+    </div>
+  </div>
+</div>
+<!-- Navigation -->
+    <nav>
+        <div class="logo">PLAYVERSE</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="games.html">Games</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html" >Contact</a>
+            <a href="signin.html" target="_blank">Sign In</a>
+            <a href="#" class="btn-nav"><button class="btn align-items-center" type="button" data-bs-toggle="offcanvas" data-bs-target="#demoo">
+            Explore
+        </button></a>
+        </div>
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div> <!-- Hamburger -->
+    </nav>
+
+<!-- Hero Section with Video Background -->
+    <section class="hero relative h-screen flex flex-col justify-center px-4 overflow-hidden pt-16">
+        <video class="video-background absolute top-0 left-0 w-full h-full" autoplay muted loop playsinline>
+            <source src="image/intro.mp4" type="video/mp4">
+            <!-- Fallback image -->
+            <img src="fallback-image.jpg" alt="Background fallback">
+        </video>
+        
+        <div class="video-overlay"></div>
+
+        <!-- Hero Content -->
+        <div class="hero-content relative z-20 flex flex-col items-start justify-center h-full px-8 md:px-20 text-white space-y-6">
+        <h1 class="hero-title fade-in text-6xl md:text-8xl font-black leading-tight uppercase">
+          PlayVerse<br><span class="text-red-500">Gaming</span>
+        </h1>
+          <p class="text-lg md:text-2xl text-gray-300 max-w-xl">
+            Enter the Universe of Play. Powered by Creativity.
+          </p>
+         <button class="cta-button fade-in"><a href="games.html" style="text-transform: none;color: white;">EXPLORE NOW</a></button>
+         </div>
+      </section>
+
+         <!-- Main Content Section with Scroll Animation -->
+    <main class="py-16 md:py-24 px-6 bg-gray-900 rounded-b-xl shadow-xl">
+        
+        <!-- About Section -->
+        <section class="mb-24 fade-in-on-scroll max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h2 class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-500">
+                        Dive into New Worlds
+                    </h2>
+                    <p class="text-gray-400 text-lg">
+                        Playverse is where fun begins! From intense battles to relaxing adventures, we’ve got games that match every mood. Discover your next favorite today.
+                    </p>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-2xl fade-in-on-scroll is-visible">
+                    <img src="image/fighter.png" alt="Game exploration" class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section with staggered cards -->
+        <section class="fade-in-on-scroll">
+            
+            <h2 class="text-4xl font-bold text-center mb-16 text-transparent text-white bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-500">
+                Why Choose Playverse?
+            </h2>
+
+            <div class="grid gap-8 md:grid-cols-3">
+                
+                <!-- Feature Card 1 -->
+                <div class="bg-gray-800 rounded-2xl p-8 shadow-xl hover:shadow-purple-500/50 transition-all duration-300 fade-in-on-scroll card-1">
+                    <div class="text-5xl mb-4 text-purple-400 text-center">🎮</div>
+                    <h3 class="text-xl text-center text-gray-400">Massive Library</h3>
+                    <p class="text-gray-400 text-center">
+                        Access thousands of games across every genre imaginable, all in one place.
+                    </p>
+                </div>
+                
+                <!-- Feature Card 2 -->
+                <div class="bg-gray-800 rounded-2xl p-8 shadow-xl hover:shadow-blue-500/50 transition-all duration-300 fade-in-on-scroll card-2">
+                    <div class="text-5xl mb-4 text-blue-400 text-center">🤝</div>
+                    <h3 class="text-xl text-center text-gray-400">Community Hubs</h3>
+                    <p class="text-gray-400 text-center">
+                        Join dedicated communities, find teammates, and compete in tournaments.
+                    </p>
+                </div>
+                
+                <!-- Feature Card 3 -->
+                <div class="bg-gray-800 rounded-2xl p-8 shadow-xl hover:shadow-green-500/50 transition-all duration-300 fade-in-on-scroll card-3">
+                    <div class="text-5xl mb-4 text-green-400 text-center" >✨</div>
+                    <h3 class="text-xl text-center text-gray-400">Exclusive Content</h3>
+                    <p class="text-gray-400 text-center">
+                        Get early access to betas and exclusive in-game items just for Playverse members.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+         <!-- Contact Section -->
+        <section class="fade-in-on-scroll max-w-xl mx-auto mt-24 mb-0">
+            <h2 class="text-4xl font-bold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-500">
+                Contact Us
+            </h2>
+            <p class="text-center text-gray-400 mb-10">
+                Have a question or a brilliant idea? We'd love to hear from you.
+            </p>
+            <form action="#" method="POST" class="space-y-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-300">Name</label>
+                    <input type="text" name="name" id="name" autocomplete="name" placeholder="Your Name" class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm p-3 focus:ring-purple-500 focus:border-purple-500 sm:text-sm text-white">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
+                    <input type="email" name="email" id="email" autocomplete="email" placeholder="example@.com" class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm p-3 focus:ring-purple-500 focus:border-purple-500 sm:text-sm text-white">
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-300">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Your message here..." class="mt-1 block w-full bg-gray-800 border-gray-700 rounded-md shadow-sm p-3 focus:ring-purple-500 focus:border-purple-500 sm:text-sm text-white"></textarea>
+                </div>
+                <div>
+                    <button type="button" 
+        class="w-full bg-gradient-to-r from-purple-500 to-pink-500 
+               hover:from-purple-600 hover:to-pink-600 
+               text-white font-bold py-3 px-6 
+               rounded-md shadow-lg transition-transform transform hover:scale-105" data-bs-toggle="modal" data-bs-target="#myModal">
+                    Send Message
+                </button>
+                </div>
+            </form>
+            <div class="mt-4 text-center text-gray-500 text-sm">
+                <!-- Note: This is a frontend form design. To make it functional, you would need a backend server to handle submissions. -->
+            </div>
+        </section>
+    </main>
+     <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-500 py-8 md:py-12 ">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- About Section -->
+            <div>
+                <h3 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 mb-4">PLAYVERSE</h3>
+                <p class="text-gray-400 text-sm">
+                    Playverse is your ultimate destination for everything gaming. Discover, connect, and explore new worlds.
+                </p>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
+                <ul class="space-y-2">
+                    <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors duration-300">Home</a></li>
+                    <li><a href="games.html" class="text-gray-400 hover:text-white transition-colors duration-300">Games</a></li>
+                    <li><a href="shop.html" class="text-gray-400 hover:text-white transition-colors duration-300">Shop</a></li>
+                    <li><a href="contact.html" class="text-gray-400 hover:text-white transition-colors duration-300">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M18.244 2H21.5l-7.55 8.64L22 22h-6.63l-5.2-6.83L4.17 22H0.91l7.91-9.04L2 2h6.63l4.78 6.39L18.244 2z"/>
+  </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M22 12.06c0-5.52-4.48-10-10-10s-10 4.48-10 10c0 5.09 3.73 9.35 8.5 9.92v-7h-2.5v-3h2.5v-2.2c0-2.48 1.49-3.85 3.75-3.85 1.13 0 2.09.08 2.37.11v2.77h-1.63c-1.29 0-1.54.62-1.54 1.52v2h3.08l-.5 3h-2.58v7c4.77-.57 8.5-4.83 8.5-9.92z" />
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm4.25 3.25a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.75-.88a1.13 1.13 0 1 1-2.25 0 1.13 1.13 0 0 1 2.25 0Z"/>
+  </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4">Contact</h3>
+                <ul class="space-y-2 text-gray-400 text-sm">
+                    <li><a href="mailto:info@playverse.com" class="hover:text-white transition-colors duration-300">info@playverse.com</a></li>
+                    <li><a href="tel:+9591060582" class="hover:text-white transition-colors duration-300">+959 691 060 582</a></li>
+                    <li>Ya Za Thin Ga ha Road, NSPU, PopaThiri Township, Nay Pyi Taw</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-800 pt-8 text-center">
+            <p>&copy; 2025 Playverse. All rights reserved.</p>
+        </div>
+    </footer>
+ <!-- GSAP Animation Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+
+<script>
+        // Cookie Consent Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cookieBanner = document.getElementById('cookieBanner');
+            const acceptCookies = document.getElementById('acceptCookies');
+            const declineCookies = document.getElementById('declineCookies');
+            
+            // Check if cookie consent was already given
+            if (!document.cookie.includes('cookie_consent=')) {
+                cookieBanner.style.display = 'flex';
+            }
+            
+            // Accept cookies
+            acceptCookies.addEventListener('click', function() {
+                document.cookie = 'cookie_consent=accepted; max-age=2592000; path=/'; // 30 days
+                cookieBanner.style.display = 'none';
+                // Load your analytics/tracking scripts here if needed
+            });
+            
+            // Decline cookies
+            declineCookies.addEventListener('click', function() {
+                document.cookie = 'cookie_consent=declined; max-age=2592000; path=/'; // 30 days
+                cookieBanner.style.display = 'none';
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+    // =====================
+    // Animate elements with fade-in class on page load
+    // =====================
+    gsap.to(".fade-in", {
+        opacity: 1,
+        y: 0,
+        duration: 1.5,
+        stagger: 0.2,
+        ease: "power3.out"
+    });
+
+    // =====================
+    // Video autoplay with fallback play button
+    // =====================
+    const video = document.querySelector('.video-background');
+    if (video) {
+        video.play().catch(e => {
+            console.log("Autoplay prevented:", e);
+
+            const playButton = document.createElement('button');
+            playButton.className = 'cta-button';
+            playButton.textContent = 'PLAY VIDEO';
+            playButton.style.marginTop = '20px';
+
+            playButton.onclick = () => {
+                video.play();
+                playButton.remove();
+            };
+
+            const hero = document.querySelector('.hero-content');
+            if (hero) hero.appendChild(playButton);
+        });
+    }
+
+    // =====================
+    // Scroll-triggered fade-in with delay
+    // =====================
+    const animateElements = document.querySelectorAll('.fade-in-on-scroll');
+
+    const isElementInViewport = (el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 0;
+    };
+
+    const checkVisibility = () => {
+        animateElements.forEach((el, index) => {
+            if (isElementInViewport(el) && !el.classList.contains('is-visible')) {
+                // Delay animation on scroll
+                setTimeout(() => {
+                    el.classList.add('is-visible');
+                }, 200 * index); // 0.2s stagger between elements
+            }
+        });
+    };
+
+    window.addEventListener('scroll', checkVisibility);
+    checkVisibility(); // Initial check on page load
+
+    // =====================
+    // Menu toggle
+    // =====================
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
+        });
+    }
+
+});
+    </script>
+
+</body>
+</html>
